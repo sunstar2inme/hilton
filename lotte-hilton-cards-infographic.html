@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>롯데 힐튼 아너스 아멕스 2종 비교 인포그래픽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Application Structure Plan: A single-page, top-to-bottom infographic narrative. The structure is designed to guide the user from a high-level summary to detailed, visualized comparisons, culminating in a clear verdict. Sections include: 1. Header/Intro, 2. At-a-Glance side-by-side comparison using cards, 3. Visualized deep dives into the most critical value propositions (Tier Upgrade Path, Free Nights, Point Earning) using charts and diagrams, 4. A final recommendation. This linear storytelling approach is most effective for a direct comparison infographic, making it easy for users to follow the logic. -->
+    <!-- Visualization & Content Choices: 
+        - Data: Core card specs -> Goal: Compare -> Viz: Side-by-side HTML cards with large text & Unicode icons -> Justification: Quick, high-impact visual differentiation. NO SVG.
+        - Data: Tier Upgrade path vs. spend -> Goal: Organize/Compare -> Viz: HTML/Tailwind flow diagram -> Justification: Clearly illustrates the process and value jump for the Premium card. NO Mermaid/SVG.
+        - Data: Free Night rewards vs. spend -> Goal: Compare -> Viz: Bar Chart (Chart.js) -> Justification: Quantitatively proves the Premium card's superior reward efficiency. NO SVG.
+        - Data: Point earning rates -> Goal: Compare -> Viz: Radar Chart (Chart.js) -> Justification: Effectively compares multi-variable performance (earning categories) between the two cards. NO SVG.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray from palette */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 50vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #0a57a8, #0b84e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card {
+             background-color: white;
+             border-radius: 0.75rem;
+             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+             border: 1px solid #e2e8f0;
+        }
+        .premium-card {
+            border-color: #0b84e6;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <!-- Header -->
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-5xl font-black gradient-text mb-4">롯데 힐튼 아너스 아멕스 카드</h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-700">일반 vs 프리미엄, 무엇을 선택할 것인가?</h2>
+            <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">연회비 2배 차이, 혜택은 그 이상일까? 두 카드의 핵심 가치를 심층 분석하여 당신에게 맞는 최적의 카드를 찾아드립니다.</p>
+        </header>
+
+        <!-- At-a-Glance Comparison -->
+        <section class="my-16">
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- General Card -->
+                <div class="card p-8 text-center">
+                    <h3 class="text-2xl font-bold mb-2">힐튼 아너스 아멕스</h3>
+                    <p class="text-4xl font-extrabold text-gray-800 mb-6">25<span class="text-xl font-semibold">만원/년</span></p>
+                    <ul class="space-y-4 text-left text-lg">
+                        <li class="flex items-center"><span class="text-2xl mr-3">🥈</span> 기본 등급: <strong>실버</strong></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🌟</span> 연 1,200만원 사용 시 <strong>골드</strong></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🏨</span> 연 2,400만원 사용 시 <strong>무료숙박 1매</strong></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">✈️</span> 국내 공항 라운지 (연 2회)</li>
+                    </ul>
+                </div>
+
+                <!-- Premium Card -->
+                <div class="card premium-card p-8 text-center">
+                    <h3 class="text-2xl font-bold mb-2">힐튼 아너스 아멕스 <span class="gradient-text">프리미엄</span></h3>
+                    <p class="text-4xl font-extrabold text-gray-800 mb-6">50<span class="text-xl font-semibold">만원/년</span></p>
+                    <ul class="space-y-4 text-left text-lg">
+                        <li class="flex items-center"><span class="text-2xl mr-3">🌟</span> 기본 등급: <strong>골드</strong></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">💎</span> 연 1,200만원 사용 시 <strong>다이아몬드</strong></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🏨🏨</span> 연 1,000만원 사용 시 <strong>무료숙박 2매</strong></li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🌍</span> 국내외 공항 라운지 (연 4회)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep Dive 1: Tier Upgrade -->
+        <section class="my-20">
+            <div class="card p-8">
+                <h2 class="text-3xl font-bold text-center mb-2">가치의 핵심: 호텔 티어 업그레이드</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">두 카드 모두 연 1,200만원 사용 시 상위 티어를 제공하지만, 그 결과는 완전히 다릅니다. 다이아몬드 등급은 이그제큐티브 라운지 이용을 보장하여 여행의 질을 한 차원 높여줍니다.</p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-center">
+                    <!-- General Path -->
+                    <div class="w-full md:w-2/5 p-4 bg-gray-50 rounded-lg">
+                        <p class="font-semibold">일반 카드</p>
+                        <p class="text-2xl font-bold">실버 🥈 <span class="text-lg mx-2">→</span> 골드 🌟</p>
+                        <p class="text-sm text-gray-500">(조식, 룸 업그레이드 '가능 시')</p>
+                    </div>
+                    <div class="text-2xl font-bold text-blue-600 p-4 bg-blue-100 rounded-full">
+                        연 1,200만원 사용
+                    </div>
+                    <!-- Premium Path -->
+                    <div class="w-full md:w-2/5 p-4 bg-blue-50 rounded-lg border-2 border-blue-500">
+                        <p class="font-semibold">프리미엄 카드</p>
+                        <p class="text-2xl font-bold">골드 🌟 <span class="text-lg mx-2">→</span> 다이아몬드 💎</p>
+                        <p class="text-sm text-blue-700 font-semibold">(이그제큐티브 라운지 이용 '보장')</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Deep Dive 2: Free Nights -->
+        <section class="my-20">
+             <div class="card p-8">
+                <h2 class="text-3xl font-bold text-center mb-2">'가성비'의 역전: 주말 무료 숙박권</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">프리미엄 카드는 더 적은 금액을 사용하고도 더 많은 무료 숙박권을 제공하여, 연회비 차이를 가볍게 상쇄합니다.</p>
+                <div class="chart-container">
+                    <canvas id="freeNightsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep Dive 3: Points Earning -->
+        <section class="my-20">
+            <div class="card p-8">
+                <h2 class="text-3xl font-bold text-center mb-2">두 배 빠른 포인트 적립</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">모든 사용처에서 프리미엄 카드가 2배 높은 포인트 적립률을 보여주어, 더 빠른 리워드 숙박이 가능합니다.</p>
+                <div class="chart-container">
+                    <canvas id="pointsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Verdict -->
+        <section class="my-20">
+            <div class="bg-gradient-to-r from-blue-700 to-blue-500 rounded-lg p-10 text-white text-center">
+                <h2 class="text-4xl font-black mb-4">최종 결론: 당신의 선택은?</h2>
+                <div class="grid md:grid-cols-2 gap-8 mt-8">
+                    <div class="bg-white/20 p-6 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-3">힐튼 아너스 아멕스 (일반)</h3>
+                        <p class="text-lg">연 사용액 1,200만원 미만으로, **'힐튼 골드'** 티어 획득을 최소한의 연회비로 노리는 사용자에게 적합합니다.</p>
+                    </div>
+                    <div class="bg-white/90 text-blue-800 p-6 rounded-lg ring-4 ring-white">
+                        <h3 class="text-2xl font-bold mb-3">힐튼 아너스 아멕스 프리미엄</h3>
+                        <p class="text-lg font-semibold">연 사용액 1,000만원 이상으로, **'힐튼 다이아몬드'**의 압도적인 혜택과 **'무료 숙박 2매'**를 확실하게 챙기려는 적극적인 여행자에게는 고민할 여지 없는 선택입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        // Chart 1: Free Nights Chart
+        const freeNightsCtx = document.getElementById('freeNightsChart').getContext('2d');
+        const freeNightsChart = new Chart(freeNightsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['일반 카드', '프리미엄 카드'],
+                datasets: [{
+                    label: '필요 사용액 (만원)',
+                    data: [2400, 1000],
+                    backgroundColor: '#dbeafe',
+                    borderColor: '#93c5fd',
+                    borderWidth: 2,
+                    yAxisID: 'y',
+                    order: 2
+                }, {
+                    label: '제공 숙박권 (매)',
+                    data: [1, 2],
+                    backgroundColor: '#3b82f6',
+                    borderColor: '#1d4ed8',
+                    borderWidth: 2,
+                    yAxisID: 'y1',
+                    order: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: { callbacks: { title: tooltipTitleCallback } },
+                    legend: { position: 'bottom' },
+                    title: { display: false }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: '필요 사용액 (만원)'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        min: 0,
+                        max: 3,
+                        ticks: { stepSize: 1 },
+                        grid: { drawOnChartArea: false },
+                        title: {
+                            display: true,
+                            text: '제공 숙박권 (매)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Points Earning Chart
+        const pointsCtx = document.getElementById('pointsChart').getContext('2d');
+        const pointsChart = new Chart(pointsCtx, {
+            type: 'radar',
+            data: {
+                labels: ['국내외 힐튼', '해외/항공/면세점', '국내 일반'],
+                datasets: [{
+                    label: '일반 카드 (1,500원당)',
+                    data: [4, 2, 1],
+                    fill: true,
+                    backgroundColor: 'rgba(156, 163, 175, 0.2)',
+                    borderColor: 'rgb(156, 163, 175)',
+                    pointBackgroundColor: 'rgb(156, 163, 175)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(156, 163, 175)'
+                }, {
+                    label: '프리미엄 카드 (1,500원당)',
+                    data: [8, 4, 2],
+                    fill: true,
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    borderColor: 'rgb(59, 130, 246)',
+                    pointBackgroundColor: 'rgb(59, 130, 246)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(59, 130, 246)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: { callbacks: { title: tooltipTitleCallback } },
+                    legend: { position: 'bottom' },
+                     title: { display: false }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 2
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
